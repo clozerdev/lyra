@@ -1,0 +1,147 @@
+#!/bin/sh
+
+set -eu
+
+install_rustfmt() {
+    if ! command -v rustup >/dev/null 2>&1; then
+        echo "rustup is not installed."
+
+        if [ ! -t 0 ] || [ ! -r /dev/tty ]; then
+            echo "Cannot install rustup without an interactive terminal."
+            echo "Aborting commit."
+            return 1
+        fi
+
+        printf "Install rustup now? [y/N]: "
+        read -r answer </dev/tty
+
+        case "$answer" in
+            [Yy]*)
+                curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs |
+                    sh -s -- -y
+                ;;
+            *)
+                echo "rustup installation declined."
+                echo "Aborting commit."
+                return 1
+                ;;
+        esac
+
+        # rustup's installer does not update the current shell.
+        PATH="$HOME/.cargo/bin:$PATH"
+        export PATH
+    fi
+
+    if ! command -v rustup >/dev/null 2>&1; then
+        echo "Failed to install or locate rustup."
+        echo "Aborting commit."
+        return 1
+    fi
+
+    if ! rustup component list --installed |
+        grep -q '^rustfmt-'; then
+        echo "Installing rustfmt..."
+        rustup component add rustfmt
+    fi
+}
+
+install_blueprint_compiler() {
+    if command -v blueprint-compiler >/dev/null 2>&1; then
+        BLUEPRINT=$(command -v blueprint-compiler)
+        export BLUEPRINT
+        return
+    fi
+
+    BLUEPRINT_INSTALL_DIR=".git/blueprint-compiler"
+    BLUEPRINT_ABS_INSTALL_DIR=$(realpath "$PWD/$BLUEPRINT_INSTALL_DIR")
+    BLUEPRINT="$BLUEPRINT_INSTALL_DIR/bin/blueprint-compiler"
+    export BLUEPRINT
+
+    if [ ! -x "$BLUEPRINT" ]; then
+        echo "Installing blueprint-compiler locally..."
+
+        meson subprojects download
+
+        rm -rf subprojects/blueprint-compiler/build
+
+        meson setup \
+            subprojects/blueprint-compiler/build \
+            subprojects/blueprint-compiler \
+            --prefix="$BLUEPRINT_ABS_INSTALL_DIR"
+
+        ninja -C subprojects/blueprint-compiler/build install
+    fi
+
+    if [ ! -x "$BLUEPRINT" ]; then
+        echo "Failed to install blueprint-compiler."
+        echo "Aborting commit."
+        return 1
+    fi
+}
+
+check_rust_format() {
+    echo "-- Checking Rust style --"
+
+    if ! cargo fmt --all -- --check; then
+        echo "-- Rust style check failed --"
+        echo "Fix it by running:"
+        echo "  cargo fmt --all"
+        return 1
+    fi
+
+    echo "-- Rust style check passed --"
+}
+
+check_blueprint_format() {
+    echo "-- Checking Blueprint style --"
+
+    blueprint_files=$(find data/ui -type f -name '*.blp')
+
+    if [ -z "$blueprint_files" ]; then
+        echo "No Blueprint files found under data/ui."
+        return 1
+    fi
+
+    tmp_dir=$(mktemp -d)
+    trap 'rm -rf "$tmp_dir"' EXIT HUP INT TERM
+
+    # Copy files while retaining their paths.
+    for file in $blueprint_files; do
+        destination="$tmp_dir/$file"
+        mkdir -p "$(dirname "$destination")"
+        cp "$file" "$destination"
+    done
+
+    # Format only the temporary copies.
+    "$BLUEPRINT" format -f "$tmp_dir/data/ui"
+
+    # Compare formatted copies with the real files.
+    if ! diff -ru data/ui "$tmp_dir/data/ui"; then
+        echo "-- Blueprint style check failed --"
+        echo "Fix it by running:"
+        echo "  $BLUEPRINT format -f data/ui"
+        return 1
+    fi
+
+    rm -rf "$tmp_dir"
+    trap - EXIT HUP INT TERM
+
+    echo "-- Blueprint style check passed --"
+}
+
+if ! command -v cargo >/dev/null 2>&1; then
+    echo "cargo is not installed or is not available in PATH."
+    install_rustfmt
+fi
+
+if ! cargo fmt --help >/dev/null 2>&1; then
+    echo "rustfmt is not installed."
+    install_rustfmt
+fi
+
+install_blueprint_compiler
+check_rust_format
+check_blueprint_format
+
+echo "-- All style checks passed --"
+exit 0

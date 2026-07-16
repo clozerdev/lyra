@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Lyra
+Comment=Inspect and edit smartcard memory
+GenericName=Smartcards Memory Viewer
+Type=Application
+Exec=lyra
+Terminal=false
+Categories=GNOME;GTK;Utility;System;
+Keywords=NFC;Mifare;RFID;Card;Hex;Memory;Dump;Inspect;Gnome;GTK;
+Icon=@app_id@
+StartupNotify=true

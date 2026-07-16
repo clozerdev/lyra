@@ -1,0 +1,73 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $LyraWindow: Adw.ApplicationWindow {
+  title: "Lyra";
+  default-width: 1520;
+  default-height: 920;
+
+  content: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      title-widget: Adw.WindowTitle {
+        title: _("Lyra");
+        subtitle: _("Smarcard Tools · PC/SC");
+      };
+
+      [end]
+      MenuButton {
+        menu-model: main_menu;
+        icon-name: "open-menu-symbolic";
+
+        styles [
+          "flat",
+        ]
+      }
+    }
+
+    content: Box {
+      orientation: horizontal;
+      spacing: 16;
+      margin-top: 16;
+      margin-bottom: 16;
+      margin-start: 16;
+      margin-end: 16;
+
+      ScrolledWindow {
+        vexpand: true;
+        width-request: 360;
+        min-content-width: 360;
+        hscrollbar-policy: never;
+
+        child: Gtk.Box {
+          orientation: vertical;
+          spacing: 24;
+          hexpand: false;
+          vexpand: true;
+
+          Adw.PreferencesGroup reader_pref_group {
+            title: _("Reader");
+            description: _("Select the smartcard reader to use");
+
+            $ReaderSelector reader_selector {}
+          }
+        };
+      }
+
+      Adw.Bin {
+        hexpand: true;
+        vexpand: true;
+
+        child: Gtk.Box {};
+      }
+    };
+  };
+}
+
+menu main_menu {
+  section {
+    item {
+      label: _("Settings");
+    }
+  }
+}
