@@ -3,5 +3,7 @@
 	<gresource prefix="/dev/clozer/Lyra/">
         <file compressed="true" preprocess="xml-stripblanks">ui/main_window.ui</file>
         <file compressed="true" preprocess="xml-stripblanks">ui/reader_selector.ui</file>
+        <file compressed="true" preprocess="xml-stripblanks">ui/session_information.ui</file>
+        <file compressed="true">style.css</file>
     </gresource>
 </gresources>

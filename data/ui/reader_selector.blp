@@ -1,36 +1,29 @@
 using Gtk 4.0;
 using Adw 1;
 
-template $ReaderSelector: Gtk.Box {
-    orientation: vertical;
+template $ReaderSelector: Adw.PreferencesGroup {
+  title: _("Reader");
+  description: _("Select the smartcard reader to use");
 
-    Gtk.ListBox readers_list {
-        selection-mode: none;
+  Adw.ExpanderRow reader_expander_row {
+    title: _("Device");
+    subtitle: _("No device selected");
+    subtitle-lines: 1;
 
-        styles [
-            "boxed-list",
-        ]
-
-        Adw.ExpanderRow reader_list_row {
-            title: _("Device");
-            subtitle: _("No device selected");
-            subtitle-lines: 1;
-
-            [prefix]
-            Gtk.Image {
-                icon-name: "scanner-symbolic";
-            }
-        }
-
-        Adw.ActionRow reader_status_row {
-            title: _("Status");
-            subtitle: _("Unknown");
-            subtitle-lines: 1;
-
-            [prefix]
-            Gtk.Image {
-                icon-name: "auth-fingerprint-symbolic";
-            }
-        }
+    [prefix]
+    Gtk.Image {
+      icon-name: "scanner-symbolic";
     }
+  }
+
+  Adw.ActionRow reader_status_row {
+    title: _("Status");
+    subtitle: _("Unknown");
+    subtitle-lines: 1;
+
+    [prefix]
+    Gtk.Image {
+      icon-name: "auth-fingerprint-symbolic";
+    }
+  }
 }

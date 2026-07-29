@@ -11,12 +11,12 @@ template $LyraWindow: Adw.ApplicationWindow {
     Adw.HeaderBar {
       title-widget: Adw.WindowTitle {
         title: _("Lyra");
-        subtitle: _("Smarcard Tools · PC/SC");
+        subtitle: _("Mifare Classic Tool · PC/SC");
       };
 
       [end]
       MenuButton {
-        menu-model: main_menu;
+        menu-model: primary_menu;
         icon-name: "open-menu-symbolic";
 
         styles [
@@ -45,12 +45,9 @@ template $LyraWindow: Adw.ApplicationWindow {
           hexpand: false;
           vexpand: true;
 
-          Adw.PreferencesGroup reader_pref_group {
-            title: _("Reader");
-            description: _("Select the smartcard reader to use");
+          $ReaderSelector reader_selector {}
 
-            $ReaderSelector reader_selector {}
-          }
+          $SessionInformation session_information {}
         };
       }
 
@@ -64,10 +61,18 @@ template $LyraWindow: Adw.ApplicationWindow {
   };
 }
 
-menu main_menu {
+menu primary_menu {
   section {
     item {
-      label: _("Settings");
+      label: _("Preferences");
+      action: "win.preferences";
+    }
+  }
+
+  section {
+    item {
+      label: _("Close");
+      action: "app.quit";
     }
   }
 }

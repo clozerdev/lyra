@@ -1,6 +1,11 @@
 subdir('icons')
 
-blueprint_files = ['ui/main_window.blp', 'ui/reader_selector.blp']
+blueprint_files = [
+    'ui/main_window.blp',
+    'ui/reader_selector.blp',
+    'ui/session_information.blp',
+]
+
 blueprints = custom_target(
     input: files(blueprint_files),
     output: '.',

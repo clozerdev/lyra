@@ -6,3 +6,5 @@ edition = "2024"
 [dependencies]
 adw = { version = "0.9.1", package = "libadwaita", features = ["v1_7"] }
 gtk = { version = "0.11.2", package = "gtk4", features = ["v4_18"] }
+async-channel = "2.5.0"
+pcsc = "2.9.0"

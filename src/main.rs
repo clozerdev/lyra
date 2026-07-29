@@ -1,13 +1,15 @@
+#[rustfmt::skip]
 mod config;
 
-mod app;
+mod application;
+mod core;
 mod ui;
+mod window;
 
-use gtk::gio;
-use gtk::glib;
 use gtk::prelude::*;
+use gtk::{gio, glib};
 
-use app::LyraApplication;
+use application::LyraApplication;
 use config::RESOURCES_FILE;
 
 fn main() -> glib::ExitCode {

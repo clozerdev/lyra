@@ -105,18 +105,25 @@ check_blueprint_format() {
     tmp_dir=$(mktemp -d)
     trap 'rm -rf "$tmp_dir"' EXIT HUP INT TERM
 
-    # Copy files while retaining their paths.
     for file in $blueprint_files; do
         destination="$tmp_dir/$file"
         mkdir -p "$(dirname "$destination")"
         cp "$file" "$destination"
     done
 
-    # Format only the temporary copies.
     "$BLUEPRINT" format -f "$tmp_dir/data/ui"
 
-    # Compare formatted copies with the real files.
-    if ! diff -ru data/ui "$tmp_dir/data/ui"; then
+    failed=0
+
+    for file in $blueprint_files; do
+        formatted_file="$tmp_dir/$file"
+
+        if ! diff -u "$file" "$formatted_file"; then
+            failed=1
+        fi
+    done
+
+    if [ "$failed" -ne 0 ]; then
         echo "-- Blueprint style check failed --"
         echo "Fix it by running:"
         echo "  $BLUEPRINT format -f data/ui"
