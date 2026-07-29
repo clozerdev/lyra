@@ -4,5 +4,8 @@
 /install
 /subprojects/blueprint-compiler
 
+# Docs
+/docs
+
 # Files
 src/config.rs
