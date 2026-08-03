@@ -1,9 +1,10 @@
 subdir('icons')
 
 blueprint_files = [
-    'ui/main_window.blp',
-    'ui/reader_selector.blp',
-    'ui/session_information.blp',
+    'ui/window.blp',
+    'ui/widgets/models/property_row.blp',
+    'ui/widgets/selectors/reader_selector.blp',
+    'ui/widgets/containers/session_information.blp',
 ]
 
 blueprints = custom_target(

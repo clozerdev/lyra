@@ -20,11 +20,10 @@ mod imp {
     use gtk::CompositeTemplate;
     use gtk::glib::{self, types::StaticTypeExt};
 
-    use crate::ui::widgets::reader_selector::ReaderSelector;
-    use crate::ui::widgets::session_information::SessionInformation;
+    use crate::ui::widgets::{ReaderSelector, SessionInformation};
 
     #[derive(CompositeTemplate, Default)]
-    #[template(resource = "/dev/clozer/Lyra/ui/main_window.ui")]
+    #[template(resource = "/dev/clozer/Lyra/ui/window.ui")]
     pub struct LyraWindow {
         #[template_child(id = "reader_selector")]
         pub reader_selector: TemplateChild<ReaderSelector>,

@@ -11,17 +11,19 @@ mod imp {
 
     use gtk::glib;
     use gtk::glib::subclass::Signal;
-    use gtk::glib::types::StaticType;
+    use gtk::glib::types::{StaticType, StaticTypeExt};
     use gtk::{CompositeTemplate, TemplateChild};
 
+    use crate::ui::widgets::PropertyRow;
+
     #[derive(CompositeTemplate, Default)]
-    #[template(resource = "/dev/clozer/Lyra/ui/reader_selector.ui")]
+    #[template(resource = "/dev/clozer/Lyra/ui/widgets/selectors/reader_selector.ui")]
     pub struct ReaderSelector {
         #[template_child(id = "reader_expander_row")]
         pub reader_expander_row: TemplateChild<adw::ExpanderRow>,
 
         #[template_child(id = "reader_status_row")]
-        pub reader_status_row: TemplateChild<adw::ActionRow>,
+        pub reader_status_row: TemplateChild<PropertyRow>,
 
         pub reader_rows: RefCell<Vec<adw::ActionRow>>,
         pub reader_buttons: RefCell<Vec<(String, gtk::CheckButton)>>,
@@ -34,6 +36,8 @@ mod imp {
         type ParentType = adw::PreferencesGroup;
 
         fn class_init(klass: &mut Self::Class) {
+            PropertyRow::ensure_type();
+
             klass.bind_template();
         }
 
@@ -120,7 +124,7 @@ impl ReaderSelector {
     }
 
     pub fn set_status(&self, reader_status: &str) {
-        self.imp().reader_status_row.set_subtitle(reader_status);
+        self.imp().reader_status_row.set_value(reader_status);
     }
 
     pub fn clear(&self) {
@@ -132,7 +136,7 @@ impl ReaderSelector {
         imp.reader_expander_row.set_enable_expansion(false);
         self.update_selected_reader_ui(None);
 
-        imp.reader_status_row.set_subtitle("Unknown");
+        imp.reader_status_row.set_value("Unknown");
     }
 
     fn update_selected_reader_ui(&self, selected: Option<&str>) {

@@ -3,8 +3,9 @@ using Adw 1;
 
 template $LyraWindow: Adw.ApplicationWindow {
   title: "Lyra";
-  default-width: 1520;
-  default-height: 920;
+  default-width: 1200;
+  default-height: 900;
+  resizable: false;
 
   content: Adw.ToolbarView {
     [top]
@@ -49,13 +50,6 @@ template $LyraWindow: Adw.ApplicationWindow {
 
           $SessionInformation session_information {}
         };
-      }
-
-      Adw.Bin {
-        hexpand: true;
-        vexpand: true;
-
-        child: Gtk.Box {};
       }
     };
   };

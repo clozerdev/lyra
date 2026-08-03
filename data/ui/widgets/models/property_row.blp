@@ -1,0 +1,18 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $LyraPropertyRow: Adw.ActionRow {
+  subtitle-lines: 1;
+
+  [suffix]
+  Button copy_button {
+    tooltip-text: _("Copy");
+    icon-name: "edit-copy-symbolic";
+    valign: center;
+    visible: false;
+
+    styles [
+      "flat",
+    ]
+  }
+}

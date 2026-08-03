@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gresources>
 	<gresource prefix="/dev/clozer/Lyra/">
-        <file compressed="true" preprocess="xml-stripblanks">ui/main_window.ui</file>
-        <file compressed="true" preprocess="xml-stripblanks">ui/reader_selector.ui</file>
-        <file compressed="true" preprocess="xml-stripblanks">ui/session_information.ui</file>
+        <file compressed="true" preprocess="xml-stripblanks">ui/window.ui</file>
+        <file compressed="true" preprocess="xml-stripblanks">ui/widgets/models/property_row.ui</file>
+        <file compressed="true" preprocess="xml-stripblanks">ui/widgets/selectors/reader_selector.ui</file>
+        <file compressed="true" preprocess="xml-stripblanks">ui/widgets/containers/session_information.ui</file>
         <file compressed="true">style.css</file>
     </gresource>
 </gresources>

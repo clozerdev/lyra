@@ -16,14 +16,9 @@ template $ReaderSelector: Adw.PreferencesGroup {
     }
   }
 
-  Adw.ActionRow reader_status_row {
+  $LyraPropertyRow reader_status_row {
     title: _("Status");
-    subtitle: _("Unknown");
-    subtitle-lines: 1;
-
-    [prefix]
-    Gtk.Image {
-      icon-name: "auth-fingerprint-symbolic";
-    }
+    value: _("Unknown");
+    icon-name: "auth-fingerprint-symbolic";
   }
 }

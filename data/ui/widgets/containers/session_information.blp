@@ -1,0 +1,49 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $SessionInformation: Adw.PreferencesGroup {
+  title: _("Session");
+  description: _("Card details and decoding configuration");
+
+  $LyraPropertyRow uid_row {
+    title: _("UID");
+    value: "-";
+    copyable: true;
+
+    styles [
+      "property",
+      "monospace",
+    ]
+  }
+
+  Adw.ExpanderRow atr_row {
+    title: _("ATR");
+    subtitle: _("-");
+    subtitle-lines: 1;
+
+    styles [
+      "property",
+      "monospace",
+    ]
+  }
+
+  $LyraPropertyRow type_row {
+    title: _("Type");
+    value: "-";
+    copyable: false;
+
+    styles [
+      "property",
+    ]
+  }
+
+  $LyraPropertyRow capacity_row {
+    title: _("Capacity");
+    value: "-";
+    copyable: false;
+
+    styles [
+      "property",
+    ]
+  }
+}

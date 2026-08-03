@@ -8,24 +8,24 @@ mod imp {
 
     use gtk::CompositeTemplate;
     use gtk::glib;
+    use gtk::glib::types::StaticTypeExt;
+
+    use crate::ui::widgets::PropertyRow;
 
     #[derive(CompositeTemplate, Default)]
-    #[template(resource = "/dev/clozer/Lyra/ui/session_information.ui")]
+    #[template(resource = "/dev/clozer/Lyra/ui/widgets/containers/session_information.ui")]
     pub struct SessionInformation {
         #[template_child(id = "uid_row")]
-        pub uid_row: TemplateChild<adw::ActionRow>,
-
-        #[template_child(id = "btn_copy_uid")]
-        pub btn_copy_uid: TemplateChild<gtk::Button>,
+        pub uid_row: TemplateChild<PropertyRow>,
 
         #[template_child(id = "atr_row")]
         pub atr_row: TemplateChild<adw::ExpanderRow>,
 
         #[template_child(id = "type_row")]
-        pub type_row: TemplateChild<adw::ActionRow>,
+        pub type_row: TemplateChild<PropertyRow>,
 
         #[template_child(id = "capacity_row")]
-        pub capacity_row: TemplateChild<adw::ActionRow>,
+        pub capacity_row: TemplateChild<PropertyRow>,
     }
 
     #[glib::object_subclass]
@@ -35,6 +35,8 @@ mod imp {
         type ParentType = adw::PreferencesGroup;
 
         fn class_init(klass: &mut Self::Class) {
+            PropertyRow::ensure_type();
+
             klass.bind_template();
         }
 
@@ -46,7 +48,6 @@ mod imp {
     impl ObjectImpl for SessionInformation {
         fn constructed(&self) {
             self.parent_constructed();
-
             self.obj().clear();
         }
     }
@@ -64,48 +65,45 @@ glib::wrapper! {
 
 impl SessionInformation {
     pub fn set_session_info(&self, uid: &str, atr: &str, card_type: &str, capacity: &str) {
-        self.set_uid(uid);
+        self.set_uid(uid, true);
         self.set_atr(atr);
-
-        self.imp().type_row.set_subtitle(card_type);
-        self.imp().capacity_row.set_subtitle(capacity);
+        self.set_type(card_type);
+        self.set_capacity(capacity);
     }
 
     pub fn set_session_loading(&self) {
-        self.imp().uid_row.set_subtitle("Loading...");
-        self.imp().btn_copy_uid.set_sensitive(false);
-
+        self.set_uid("Loading...", false);
         self.imp().atr_row.set_subtitle("Loading...");
-        self.imp().type_row.set_subtitle("Loading...");
-        self.imp().capacity_row.set_subtitle("Loading...");
+        self.set_type("Loading...");
+        self.set_capacity("Loading...");
     }
 
-    fn set_uid(&self, uid: &str) {
-        self.imp().uid_row.add_css_class("monospace");
-        self.imp().uid_row.set_subtitle(uid);
-
-        self.imp().btn_copy_uid.set_sensitive(true);
+    fn set_uid(&self, uid: &str, copyable: bool) {
+        self.imp().uid_row.set_value(uid);
+        self.imp().uid_row.set_copyable(copyable);
     }
 
     fn set_atr(&self, atr: &str) {
-        self.imp().atr_row.add_css_class("monospace");
         self.imp().atr_row.set_subtitle(atr);
+    }
+
+    pub fn set_type(&self, value: &str) {
+        self.imp().type_row.set_value(value);
+    }
+
+    pub fn set_capacity(&self, capacity: &str) {
+        self.imp().capacity_row.set_value(capacity);
     }
 
     pub fn clear(&self) {
         let imp = self.imp();
 
-        imp.uid_row.set_subtitle("Not available");
-        // imp.uid_row.remove_css_class("monospace");
-
-        imp.btn_copy_uid.set_sensitive(false);
+        self.set_uid("Not available", false);
+        self.set_type("Unknown");
+        self.set_capacity("Unknown");
 
         imp.atr_row.set_subtitle("Not available");
         imp.atr_row.set_expanded(false);
-        // imp.atr_row.remove_css_class("monospace");
         imp.atr_row.set_enable_expansion(false);
-
-        imp.type_row.set_subtitle("Unknown");
-        imp.capacity_row.set_subtitle("Unknown");
     }
 }
